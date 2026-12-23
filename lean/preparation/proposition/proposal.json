@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(n) = n for 1 <= n <= 3",
+      "id": "seed",
+      "lean_fragment": "subsetPrefix 3 n n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = n",
+      "id": "initial",
+      "lean_fragment": "if n + 1 ≤ seed then n + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "subsets S of {1, ..., n-1}",
+      "id": "subset",
+      "lean_fragment": "(Finset.range n).powerset.filter",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the sum of a(k) over k in S equals n",
+      "id": "sum",
+      "lean_fragment": "(∑ j ∈ s, old (j + 1)) = n + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "number of subsets",
+      "id": "count",
+      "lean_fragment": ".card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "equal terms at different positions are counted as different",
+      "id": "distinct",
+      "lean_fragment": "old (j + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(k+1) <= (3/2)^(1/8)*a(k) for all k >= 78",
+      "id": "uniform",
+      "lean_fragment": "∀ k : ℕ, 78 ≤ k → 2 * shentu (k + 1) ^ 8 ≤ 3 * shentu k ^ 8",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-112f5725199bd9baa031e2726b16c1a68c088261",
+  "reading": {
+    "en": {
+      "contribution": "This is the additional hypothesis in Shentu's conditional argument. Settling it would determine whether that route can be used directly.",
+      "credit": "Buyun Shentu introduced the sequence and the growth questions. His revision of December 6 distinguishes the unproved bound on successive terms from the implication it would yield.",
+      "motivation": "Can a single new term cause a large upward jump even far along the sequence?",
+      "statement": "Set $a(1)=1$, $a(2)=2$ and $a(3)=3$. For every integer $n\\ge4$, let $a(n)$ count the subsets $S\\subseteq\\{1,\\ldots,n-1\\}$ for which $\\sum_{k\\in S}a(k)=n$. Does $a(k+1)\\le(3/2)^{1/8}a(k)$ hold for every integer $k\\ge78$?",
+      "title": "An upper bound on successive terms of Shentu's subset counting sequence"
+    },
+    "zh": {
+      "contribution": "这是 Shentu 的条件推论所需的额外假设。它是否成立，决定了能否直接应用该推论。",
+      "credit": "Buyun Shentu 提出了这条数列及其增长问题。他在十二月六日的修订中说明，相邻项上界尚未得到证明，已给出论证的是以上界为前提的推论。",
+      "motivation": "在数列的后面，增加一个新权重会不会让下一项突然大幅增加？",
+      "statement": "取 $a(1)=1$、$a(2)=2$、$a(3)=3$。对每个整数 $n\\ge4$，记 $a(n)$ 为满足 $\\sum_{k\\in S}a(k)=n$ 的下标子集 $S\\subseteq\\{1,\\ldots,n-1\\}$ 的个数。是否对每个整数 $k\\ge78$ 都有 $a(k+1)\\le(3/2)^{1/8}a(k)$？",
+      "title": "Shentu 子集计数序列的相邻项上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-005806-565D-ShentuEighthPowerSuccessiveBound",
+  "review_scope": {
+    "boundary_cases": "Both sides are nonnegative. Raising to the eighth power and clearing the factor two preserves the weak inequality even at zero. No division by a count is needed.",
+    "correspondence": {
+      "conclusion": "Every successive pair from index seventy-eight satisfies the stated upper bound.",
+      "correspondence": "At step n plus one the stored prefix is unchanged on the first n indices. Each member j of the zero-based range selects the previous value at j plus one. Taking the cardinality after filtering its powerset counts each admissible set of indices once. Seeding three indices fixes the requested sequence without assuming the existence of a solution to the recursion. Both sides are nonnegative. Raising to the eighth power and clearing the factor two preserves the weak inequality even at zero. No division by a count is needed.",
+      "definitions": "Indices are positive integers. Each index may be chosen at most once. Equal values at different indices can be chosen independently, as with $a(1)=a(4)=1$.",
+      "hypotheses": "No extra growth assumptions.",
+      "reviewer": "site-review-8z-YIvVeyjaY_sgeQ48ax1LIqRRwRfaW0vFd9zUbeGg",
+      "scope": "Both sides are nonnegative. Raising to the eighth power and clearing the factor two preserves the weak inequality even at zero. No division by a count is needed.",
+      "source_statement": "Set $a(1)=1$, $a(2)=2$ and $a(3)=3$. For every integer $n\\ge4$, let $a(n)$ count the subsets $S\\subseteq\\{1,\\ldots,n-1\\}$ for which $\\sum_{k\\in S}a(k)=n$. Does $a(k+1)\\le(3/2)^{1/8}a(k)$ hold for every integer $k\\ge78$?"
+    },
+    "dependencies": "Finite sets, powersets, sums and natural recursion define the counts. Real functions express the limits or rounded data where applicable. There is no assumed sequence or unproved lemma.",
+    "domains": "Indices are positive integers. Each index may be chosen at most once. Equal values at different indices can be chosen independently, as with $a(1)=a(4)=1$.",
+    "nonvacuity": "The prefix is defined by natural number recursion for every input. The fourth term is one, and the fifth counts two different subsets.",
+    "preparer": "site-publication-112f5725199bd9baa031e2726b16c1a68c088261",
+    "reviewer": "site-review-8z-YIvVeyjaY_sgeQ48ax1LIqRRwRfaW0vFd9zUbeGg",
+    "source_sha256": "786450bb6d2fc9f3f382177b7898b53a74d69e1c6d692a8b804036a9144fe5d8",
+    "target_digest": "c2c6c1bb14c0a0458ef63de8d8cac79ea9aba7f9a7a2702e8bc47d69a232f98b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Buyun Shentu"
+    ],
+    "locator": "OEIS A400093, revision eleven, line 11, unproved hypothesis in sentences two and three, with the rule in lines 5 and 6",
+    "path": "README.md",
+    "prior_credit": "Buyun Shentu introduced the sequence and the growth questions. His revision of December 6 distinguishes the unproved bound on successive terms from the implication it would yield.",
+    "revision": "112f5725199bd9baa031e2726b16c1a68c088261",
+    "sha256": "786450bb6d2fc9f3f382177b7898b53a74d69e1c6d692a8b804036a9144fe5d8"
+  },
+  "source_digest": "786450bb6d2fc9f3f382177b7898b53a74d69e1c6d692a8b804036a9144fe5d8",
+  "sources": {
+    "README.md": {
+      "sha256": "786450bb6d2fc9f3f382177b7898b53a74d69e1c6d692a8b804036a9144fe5d8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Powerset\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\ndef subsetPrefix (seed : ℕ) : ℕ → ℕ → ℕ :=\n  Nat.rec (motive := fun _ => ℕ → ℕ) (fun _ => 0) (fun n old i =>\n    if i = n + 1 then\n      if n + 1 ≤ seed then n + 1\n      else ((Finset.range n).powerset.filter\n        (fun s => (∑ j ∈ s, old (j + 1)) = n + 1)).card\n    else old i)\n\ndef shentu (n : ℕ) : ℕ := subsetPrefix 3 n n\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 78 ≤ k → 2 * shentu (k + 1) ^ 8 ≤ 3 * shentu k ^ 8\n",
+    "state": "preparing",
+    "target_digest": "c2c6c1bb14c0a0458ef63de8d8cac79ea9aba7f9a7a2702e8bc47d69a232f98b"
+  },
+  "target_id": "proposition"
+}
