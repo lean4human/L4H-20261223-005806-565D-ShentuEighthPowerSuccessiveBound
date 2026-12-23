@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-005806-565D-ShentuEighthPowerSuccessiveBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c2c6c1bb14c0a0458ef63de8d8cac79ea9aba7f9a7a2702e8bc47d69a232f98b",
+      "source": {
+        "revision": "112f5725199bd9baa031e2726b16c1a68c088261",
+        "path": "README.md",
+        "sha256": "786450bb6d2fc9f3f382177b7898b53a74d69e1c6d692a8b804036a9144fe5d8",
+        "authors": [
+          "Buyun Shentu"
+        ],
+        "locator": "OEIS A400093, revision eleven, line 11, unproved hypothesis in sentences two and three, with the rule in lines 5 and 6",
+        "prior_credit": "Buyun Shentu introduced the sequence and the growth questions. His revision of December 6 distinguishes the unproved bound on successive terms from the implication it would yield."
+      },
+      "reading": {
+        "en": {
+          "statement": "Set $a(1)=1$, $a(2)=2$ and $a(3)=3$. For every integer $n\\ge4$, let $a(n)$ count the subsets $S\\subseteq\\{1,\\ldots,n-1\\}$ for which $\\sum_{k\\in S}a(k)=n$. Does $a(k+1)\\le(3/2)^{1/8}a(k)$ hold for every integer $k\\ge78$?",
+          "title": "An upper bound on successive terms of Shentu's subset counting sequence",
+          "value": "This is the additional hypothesis in Shentu's conditional argument. Settling it would determine whether that route can be used directly."
+        },
+        "zh": {
+          "statement": "取 $a(1)=1$、$a(2)=2$、$a(3)=3$。对每个整数 $n\\ge4$，记 $a(n)$ 为满足 $\\sum_{k\\in S}a(k)=n$ 的下标子集 $S\\subseteq\\{1,\\ldots,n-1\\}$ 的个数。是否对每个整数 $k\\ge78$ 都有 $a(k+1)\\le(3/2)^{1/8}a(k)$？",
+          "title": "Shentu 子集计数序列的相邻项上界",
+          "value": "这是 Shentu 的条件推论所需的额外假设。它是否成立，决定了能否直接应用该推论。"
+        }
+      }
+    }
+  }
 }
