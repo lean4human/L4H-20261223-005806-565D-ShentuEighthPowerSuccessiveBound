@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c2c6c1bb14c0a0458ef63de8d8cac79ea9aba7f9a7a2702e8bc47d69a232f98b",
-      "source": {
-        "revision": "112f5725199bd9baa031e2726b16c1a68c088261",
-        "path": "README.md",
-        "sha256": "786450bb6d2fc9f3f382177b7898b53a74d69e1c6d692a8b804036a9144fe5d8",
-        "authors": [
-          "Buyun Shentu"
-        ],
-        "locator": "OEIS A400093, revision eleven, line 11, unproved hypothesis in sentences two and three, with the rule in lines 5 and 6",
-        "prior_credit": "Buyun Shentu introduced the sequence and the growth questions. His revision of December 6 distinguishes the unproved bound on successive terms from the implication it would yield."
-      },
       "reading": {
         "en": {
           "statement": "Set $a(1)=1$, $a(2)=2$ and $a(3)=3$. For every integer $n\\ge4$, let $a(n)$ count the subsets $S\\subseteq\\{1,\\ldots,n-1\\}$ for which $\\sum_{k\\in S}a(k)=n$. Does $a(k+1)\\le(3/2)^{1/8}a(k)$ hold for every integer $k\\ge78$?",
@@ -35,7 +23,43 @@
           "title": "Shentu 子集计数序列的相邻项上界",
           "value": "这是 Shentu 的条件推论所需的额外假设。它是否成立，决定了能否直接应用该推论。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Both sides are nonnegative. Raising to the eighth power and clearing the factor two preserves the weak inequality even at zero. No division by a count is needed.",
+        "correspondence": {
+          "conclusion": "Every successive pair from index seventy-eight satisfies the stated upper bound.",
+          "correspondence": "At step n plus one the stored prefix is unchanged on the first n indices. Each member j of the zero-based range selects the previous value at j plus one. Taking the cardinality after filtering its powerset counts each admissible set of indices once. Seeding three indices fixes the requested sequence without assuming the existence of a solution to the recursion. Both sides are nonnegative. Raising to the eighth power and clearing the factor two preserves the weak inequality even at zero. No division by a count is needed.",
+          "definitions": "Indices are positive integers. Each index may be chosen at most once. Equal values at different indices can be chosen independently, as with $a(1)=a(4)=1$.",
+          "hypotheses": "No extra growth assumptions.",
+          "reviewer": "site-review-8z-YIvVeyjaY_sgeQ48ax1LIqRRwRfaW0vFd9zUbeGg",
+          "scope": "Both sides are nonnegative. Raising to the eighth power and clearing the factor two preserves the weak inequality even at zero. No division by a count is needed.",
+          "source_statement": "Set $a(1)=1$, $a(2)=2$ and $a(3)=3$. For every integer $n\\ge4$, let $a(n)$ count the subsets $S\\subseteq\\{1,\\ldots,n-1\\}$ for which $\\sum_{k\\in S}a(k)=n$. Does $a(k+1)\\le(3/2)^{1/8}a(k)$ hold for every integer $k\\ge78$?"
+        },
+        "dependencies": "Finite sets, powersets, sums and natural recursion define the counts. Real functions express the limits or rounded data where applicable. There is no assumed sequence or unproved lemma.",
+        "domains": "Indices are positive integers. Each index may be chosen at most once. Equal values at different indices can be chosen independently, as with $a(1)=a(4)=1$.",
+        "evidence": {
+          "audit_sha256": "de72944d9a9f28548fd4627c73b70d76024ca180bd30d1fdad58d39b8087130f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7ac5bdf4f9848393156b35dceab39943df3f388a677da562fc679b125a004464"
+        },
+        "nonvacuity": "The prefix is defined by natural number recursion for every input. The fourth term is one, and the fifth counts two different subsets.",
+        "preparer": "site-publication-112f5725199bd9baa031e2726b16c1a68c088261",
+        "reviewer": "site-review-8z-YIvVeyjaY_sgeQ48ax1LIqRRwRfaW0vFd9zUbeGg",
+        "source_sha256": "786450bb6d2fc9f3f382177b7898b53a74d69e1c6d692a8b804036a9144fe5d8",
+        "target_digest": "c2c6c1bb14c0a0458ef63de8d8cac79ea9aba7f9a7a2702e8bc47d69a232f98b"
+      },
+      "source": {
+        "authors": [
+          "Buyun Shentu"
+        ],
+        "locator": "OEIS A400093, revision eleven, line 11, unproved hypothesis in sentences two and three, with the rule in lines 5 and 6",
+        "path": "README.md",
+        "prior_credit": "Buyun Shentu introduced the sequence and the growth questions. His revision of December 6 distinguishes the unproved bound on successive terms from the implication it would yield.",
+        "revision": "112f5725199bd9baa031e2726b16c1a68c088261",
+        "sha256": "786450bb6d2fc9f3f382177b7898b53a74d69e1c6d692a8b804036a9144fe5d8"
+      },
+      "state": "ready",
+      "target_digest": "c2c6c1bb14c0a0458ef63de8d8cac79ea9aba7f9a7a2702e8bc47d69a232f98b"
     }
   }
 }
